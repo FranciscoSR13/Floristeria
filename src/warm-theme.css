@@ -1,0 +1,145 @@
+:root {
+  --ink: #453532;
+  --muted: #796761;
+  --cream: #fff8ef;
+  --line: #ead8c7;
+  --warm-paper: #fff8ef;
+  --warm-peach: #f4e2d4;
+  --warm-surface: #fffaf3;
+  --warm-border: #e6cbb5;
+  --warm-terracotta: #a45145;
+  --warm-cocoa: #563541;
+}
+
+body,
+.route-screen-content {
+  background: var(--warm-paper);
+  color: var(--ink);
+}
+
+.navbar {
+  border-bottom-color: var(--warm-border);
+  background: linear-gradient(180deg, #fffaf3, var(--warm-peach));
+}
+
+.page-header {
+  background: linear-gradient(135deg, #fff8ef, #f4e2d4);
+}
+
+.page-header h1,
+.page-header .section-label {
+  color: var(--warm-cocoa);
+}
+
+.footer {
+  background: linear-gradient(120deg, #493035, #713e4b);
+  color: #fff8ef;
+}
+
+.footer-section h3,
+.footer-logo span {
+  color: #f0c39c;
+}
+
+.footer-bottom {
+  border-top-color: rgba(255, 232, 212, .24);
+}
+
+main.works-page,
+main.about-page,
+main.experiences-page,
+main.contact-page,
+main.commerce-soon-page,
+main.auth-page,
+main.account-page,
+main.admin-page {
+  background-color: var(--warm-paper);
+}
+
+main.works-page .work-gallery-screen {
+  background: linear-gradient(180deg, #fff8ef, #f7e8db);
+}
+
+main.works-page .works-reel-section {
+  background: linear-gradient(145deg, #fff5e8, #f3e2d5);
+}
+
+main.works-page .reel-photo,
+main.works-page .work-video {
+  background-color: #ead5c5;
+}
+
+main.about-page .about-origin-section,
+main.about-page .about-photo-reel-section {
+  background: linear-gradient(145deg, #fff8ef, #f7e8db);
+}
+
+main.about-page .about-moments-section {
+  background: #fffaf3;
+}
+
+main.about-page .about-closing-section {
+  background: linear-gradient(135deg, #f4e2d4, #fff5eb);
+}
+
+main.about-page .about-story-hero {
+  background-color: #523236;
+}
+
+main.experiences-page .published-reviews-section {
+  background: linear-gradient(180deg, #fff8ef, #f7e8db);
+}
+
+main.experiences-page .instagram-review-card,
+main.experiences-page .review-form {
+  border-color: var(--warm-border);
+  background-color: var(--warm-surface);
+}
+
+main.contact-page .contact-content-section {
+  background: linear-gradient(145deg, #fff8ef, #f6e5d9);
+}
+
+main.contact-page .contact-bottom-cta {
+  background: linear-gradient(120deg, #f4e2d4, #fff5eb);
+}
+
+main.commerce-soon-page .commerce-modules-section {
+  background: linear-gradient(145deg, #fff8ef, #f4e2d4);
+}
+
+main.commerce-soon-page .commerce-module-card {
+  border-color: var(--warm-border);
+  background: var(--warm-surface);
+}
+
+main.auth-page {
+  background: linear-gradient(145deg, #fff8ef, #f2dfd2);
+}
+
+main.auth-page .auth-shell,
+main.account-page .account-profile-card,
+main.account-page .account-links-card {
+  border-color: var(--warm-border);
+  background-color: var(--warm-surface);
+}
+
+main.account-page .account-content {
+  background: linear-gradient(180deg, #fff8ef, #f7e8db);
+}
+
+main.admin-page:not(.admin-login-page) .admin-summary,
+main.admin-page:not(.admin-login-page) .admin-review-card {
+  border-color: var(--warm-border);
+  background-color: var(--warm-surface);
+}
+
+main.admin-page:not(.admin-login-page) .admin-header {
+  border-bottom-color: var(--warm-border);
+}
+
+@media (max-width: 600px) {
+  .footer {
+    background: linear-gradient(145deg, #493035, #713e4b);
+  }
+}

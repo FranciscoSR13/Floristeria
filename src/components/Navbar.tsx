@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { House, Menu, MessageCircle, ShoppingBag } from "lucide-react";
+import ContactMessageLink from "./ContactMessageLink";
 
 function SantaHat() {
   return (
@@ -24,42 +25,50 @@ function Navbar() {
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
+    let scrollFrame = 0;
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - lastScrollY.current;
-      const activeElement = document.activeElement;
-      const headerHasFocus = Boolean(
-        headerRef.current?.contains(activeElement)
-        && activeElement instanceof HTMLElement
-        && activeElement.matches(":focus-visible")
-      );
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const currentScrollY = window.scrollY;
+        const scrollDelta = currentScrollY - lastScrollY.current;
+        const activeElement = document.activeElement;
+        const headerHasFocus = Boolean(
+          headerRef.current?.contains(activeElement)
+          && activeElement instanceof HTMLElement
+          && activeElement.matches(":focus-visible")
+        );
 
-      if (menuOpen || headerHasFocus || currentScrollY <= 90) {
-        setIsHidden(false);
-      } else if (scrollDelta > 5) {
-        setIsHidden(true);
-      } else if (scrollDelta < -5) {
-        setIsHidden(false);
-      }
+        if (menuOpen || headerHasFocus || currentScrollY <= 90) {
+          setIsHidden(false);
+        } else if (scrollDelta > 5) {
+          setIsHidden(true);
+        } else if (scrollDelta < -5) {
+          setIsHidden(false);
+        }
 
-      lastScrollY.current = currentScrollY;
+        lastScrollY.current = currentScrollY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    };
   }, [menuOpen]);
 
   return (
     <header ref={headerRef} className={`navbar${isHidden ? " navbar-hidden" : ""}`}>
       <div className="navbar-container">
         <Link to="/" className="logo" onClick={closeMenu}>
-          <img src="/images/Logo1.png" alt="Isabella Floristería" />
+          <img src="/images/optimized/Logo1.png" alt="Isabella Floristería" />
         </Link>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú" aria-expanded={menuOpen}>
+        <button className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           <Menu size={24} />
         </button>
-        <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
+        <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
           <NavLink to="/" end className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}><span className="nav-link-label"><House size={14} aria-hidden="true" />Inicio</span><SantaHat /></NavLink>
           <NavLink to="/trabajos" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}><span className="nav-link-label">Nuestros trabajos</span><SantaHat /></NavLink>
           <NavLink to="/nosotros" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}><span className="nav-link-label">Nosotros</span><SantaHat /></NavLink>
@@ -88,7 +97,7 @@ function Navbar() {
         </nav>
         <div className="navbar-actions">
           <a href="https://www.facebook.com/profile.php?id=61594027933855&locale=es_LA" className="social-link facebook-link" aria-label="Facebook" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6H17V3.5c-.4-.1-1.4-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5V13h2.8v8h3.1Z" /></svg></a>
-          <a href="/contacto#ayuda" className="social-link whatsapp-link" aria-label="Ir al formulario de contacto"><MessageCircle size={19} /></a>
+          <ContactMessageLink className="social-link whatsapp-link" aria-label="Ir al formulario para enviar un mensaje"><MessageCircle size={19} /></ContactMessageLink>
           <Link to="/carrito" className="cart-button" aria-label="Carrito de compras"><ShoppingBag size={19} /></Link>
         </div>
       </div>

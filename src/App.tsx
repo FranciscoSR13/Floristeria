@@ -1,5 +1,5 @@
-import { useLayoutEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import Trabajos from "./pages/Trabajos";
@@ -10,11 +10,86 @@ import CommerceComingSoon from "./pages/CommerceComingSoon";
 import Admin from "./pages/Admin";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    if (!hash) window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!hash) return;
+
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function MobileBackSwipe() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    let start: { x: number; y: number } | null = null;
+
+    function onTouchStart(event: TouchEvent) {
+      start = null;
+      if (window.innerWidth > 820 || event.touches.length !== 1) return;
+
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("a, button, input, select, textarea, [contenteditable='true'], [data-back-swipe-ignore], .works-reel")) return;
+
+      const touch = event.touches[0];
+      if (touch.clientX > 28) return;
+      start = { x: touch.clientX, y: touch.clientY };
+    }
+
+    function onTouchEnd(event: TouchEvent) {
+      if (!start || event.changedTouches.length !== 1) {
+        start = null;
+        return;
+      }
+
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - start.x;
+      const deltaY = Math.abs(touch.clientY - start.y);
+      start = null;
+
+      if (deltaX < 80 || deltaY > 90) return;
+
+      if (typeof window.history.state?.idx === "number" && window.history.state.idx > 0) {
+        navigate(-1);
+      } else if (pathname !== "/") {
+        navigate("/", { replace: true });
+      }
+    }
+
+    function onTouchCancel() {
+      start = null;
+    }
+
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchCancel, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchCancel);
+    };
+  }, [navigate, pathname]);
 
   return null;
 }
@@ -23,6 +98,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <MobileBackSwipe />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />

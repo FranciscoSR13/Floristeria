@@ -8,9 +8,13 @@ export type CustomerReview = {
   created_at: string;
 };
 
+type StoredCustomerReview = Omit<CustomerReview, "image_url"> & {
+  image_url: string | null;
+  image_path: string | null;
+};
+
 export type CustomerReviewLike = {
   review_id: number;
-  visitor_id: string;
 };
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
@@ -30,6 +34,30 @@ function publicHeaders(token?: string) {
   return { apikey: key, Authorization: `Bearer ${token || key}` };
 }
 
+function getPublicReviewPhotoUrl(imagePath: string | null, legacyUrl: string | null, baseUrl: string) {
+  const bucketPath = "/storage/v1/object/public/ramilletes-clientes/";
+  const objectNamePattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/i;
+
+  if (imagePath && objectNamePattern.test(imagePath)) {
+    return `${baseUrl}${bucketPath}${encodeURIComponent(imagePath)}`;
+  }
+
+  try {
+    const candidate = new URL(legacyUrl ?? "");
+    const configuredOrigin = new URL(baseUrl).origin;
+    const objectName = candidate.pathname.startsWith(bucketPath)
+      ? candidate.pathname.slice(bucketPath.length)
+      : "";
+    if (candidate.origin === configuredOrigin && objectNamePattern.test(objectName) && !candidate.search && !candidate.hash) {
+      return candidate.href;
+    }
+  } catch {
+    // Fall through to the local placeholder if a stored URL is invalid.
+  }
+
+  return "/images/Gerberas.jpg";
+}
+
 async function readError(response: Response) {
   const body = await response.text();
   try {
@@ -46,12 +74,18 @@ export async function getCustomerReviews(): Promise<CustomerReview[]> {
     headers: publicHeaders(),
   });
   if (!response.ok) throw new Error(await readError(response));
-  return response.json() as Promise<CustomerReview[]>;
+  const rows = await response.json() as StoredCustomerReview[];
+  return rows.map(({ image_path, image_url, ...review }) => ({
+    ...review,
+    image_url: getPublicReviewPhotoUrl(image_path, image_url, url),
+  }));
 }
 
-export async function getCustomerReviewLikes(): Promise<CustomerReviewLike[]> {
+export async function getCustomerReviewLikes(reviewIds: number[]): Promise<CustomerReviewLike[]> {
   const { url } = requireConfig();
-  const response = await fetch(`${url}/rest/v1/customer_review_likes?select=review_id,visitor_id`, {
+  const ids = reviewIds.filter((id) => Number.isSafeInteger(id) && id > 0);
+  if (!ids.length) return [];
+  const response = await fetch(`${url}/rest/v1/customer_review_likes?select=review_id&review_id=in.(${ids.join(",")})`, {
     headers: publicHeaders(),
   });
   if (!response.ok) throw new Error(await readError(response));
@@ -60,7 +94,7 @@ export async function getCustomerReviewLikes(): Promise<CustomerReviewLike[]> {
 
 export async function likeCustomerReview(reviewId: number, visitorId: string): Promise<boolean> {
   const { url } = requireConfig();
-  const response = await fetch(`${url}/rest/v1/customer_review_likes?on_conflict=review_id,visitor_id`, {
+  const response = await fetch(`${url}/rest/v1/customer_review_likes?on_conflict=review_id,visitor_id&select=review_id`, {
     method: "POST",
     headers: {
       ...publicHeaders(),
@@ -94,15 +128,15 @@ export async function submitCustomerReview(input: {
   });
   if (!upload.ok) throw new Error(await readError(upload));
 
-  const photoUrl = `${url}/storage/v1/object/public/ramilletes-clientes/${objectPath}`;
   const response = await fetch(`${url}/rest/v1/customer_reviews?select=*`, {
     method: "POST",
     headers: { ...publicHeaders(), "Content-Type": "application/json", Prefer: "return=representation" },
-    body: JSON.stringify({ name: input.name.trim(), rating: input.rating, comment: input.comment.trim(), image_url: photoUrl }),
+    body: JSON.stringify({ name: input.name.trim(), rating: input.rating, comment: input.comment.trim(), image_path: objectPath }),
   });
   if (!response.ok) throw new Error(await readError(response));
-  const rows = await response.json() as CustomerReview[];
-  return rows[0];
+  const rows = await response.json() as StoredCustomerReview[];
+  const { image_path, image_url, ...review } = rows[0];
+  return { ...review, image_url: getPublicReviewPhotoUrl(image_path, image_url, url) };
 }
 
 export async function signInFlorist(email: string, password: string): Promise<string> {

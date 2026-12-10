@@ -11,6 +11,32 @@ import {
 
 const ratingLabels = ["", "Necesita mejorar", "Regular", "Bueno", "Muy bueno", "¡Excelente!"];
 const reviewVisitorKey = "isabella-review-visitor-id";
+const reviewLikedIdsKey = "isabella-review-liked-ids";
+
+function getReviewLikedIds(visitorId: string) {
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(reviewLikedIdsKey) ?? "{}");
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return [];
+    const visitorLikes = (saved as Record<string, unknown>)[visitorId];
+    if (!Array.isArray(visitorLikes)) return [];
+    return visitorLikes.filter((id): id is number => typeof id === "number" && Number.isSafeInteger(id) && id > 0);
+  } catch {
+    return [];
+  }
+}
+
+function saveReviewLikedId(visitorId: string, reviewId: number) {
+  try {
+    const savedValue: unknown = JSON.parse(window.localStorage.getItem(reviewLikedIdsKey) ?? "{}");
+    const saved = savedValue && typeof savedValue === "object" && !Array.isArray(savedValue)
+      ? savedValue as Record<string, unknown>
+      : {};
+    saved[visitorId] = [...new Set([...getReviewLikedIds(visitorId), reviewId])];
+    window.localStorage.setItem(reviewLikedIdsKey, JSON.stringify(saved));
+  } catch {
+    // Keep the current page state when browser storage is unavailable.
+  }
+}
 
 function getReviewVisitorId() {
   try {
@@ -125,14 +151,14 @@ function CustomerReviewPost({ review, likeCount, isLiked, likePending, onLike }:
 }
 
 function Experiencias() {
+  const [visitorId] = useState(getReviewVisitorId);
   const [reviews, setReviews] = useState<CustomerReview[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState("");
-  const [visitorId, setVisitorId] = useState("");
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [loadError, setLoadError] = useState(isSupabaseConfigured ? "" : "La publicaci\u00F3n p\u00FAblica se activar\u00E1 al conectar la base de datos de la florister\u00EDa.");
   const [reviewLikeCounts, setReviewLikeCounts] = useState<Record<number, number>>({});
-  const [likedReviewIds, setLikedReviewIds] = useState<Set<number>>(() => new Set());
+  const [likedReviewIds, setLikedReviewIds] = useState<Set<number>>(() => new Set(getReviewLikedIds(visitorId)));
   const [pendingLikeIds, setPendingLikeIds] = useState<Set<number>>(() => new Set());
-  const [likesLoading, setLikesLoading] = useState(true);
+  const [likesLoading, setLikesLoading] = useState(isSupabaseConfigured);
   const [likeError, setLikeError] = useState("");
   const [name, setName] = useState("");
   const [rating, setRating] = useState(0);
@@ -145,32 +171,34 @@ function Experiencias() {
 
   useEffect(() => {
     let active = true;
-    const currentVisitorId = getReviewVisitorId();
-    setVisitorId(currentVisitorId);
     if (!isSupabaseConfigured) {
-      setLoading(false);
-      setLikesLoading(false);
-      setLoadError("La publicaci\u00F3n p\u00FAblica se activar\u00E1 al conectar la base de datos de la florister\u00EDa.");
       return () => { active = false; };
     }
     void getCustomerReviews()
-      .then((items) => { if (active) setReviews(items); })
-      .catch((error: unknown) => { if (active) setLoadError(error instanceof Error ? error.message : "No se pudieron cargar las experiencias."); })
-      .finally(() => { if (active) setLoading(false); });
-    void getCustomerReviewLikes()
-      .then((likes) => {
+      .then(async (items) => {
         if (!active) return;
-        const counts: Record<number, number> = {};
-        const likedIds = new Set<number>();
-        likes.forEach((like) => {
-          counts[like.review_id] = (counts[like.review_id] ?? 0) + 1;
-          if (like.visitor_id === currentVisitorId) likedIds.add(like.review_id);
-        });
-        setReviewLikeCounts(counts);
-        setLikedReviewIds(likedIds);
+        setReviews(items);
+        setLoading(false);
+        if (!items.length) return;
+
+        try {
+          const likes = await getCustomerReviewLikes(items.map((item) => item.id));
+          if (!active) return;
+          const counts: Record<number, number> = {};
+          likes.forEach((like) => {
+            counts[like.review_id] = (counts[like.review_id] ?? 0) + 1;
+          });
+          setReviewLikeCounts(counts);
+        } catch {
+          if (active) setLikeError("No se pudieron cargar los me gusta de las rese\u00F1as.");
+        }
       })
-      .catch(() => { if (active) setLikeError("No se pudieron cargar los me gusta de las rese\u00F1as."); })
-      .finally(() => { if (active) setLikesLoading(false); });
+      .catch((error: unknown) => { if (active) setLoadError(error instanceof Error ? error.message : "No se pudieron cargar las experiencias."); })
+      .finally(() => {
+        if (!active) return;
+        setLoading(false);
+        setLikesLoading(false);
+      });
     return () => { active = false; };
   }, []);
 
@@ -198,6 +226,7 @@ function Experiencias() {
 
     try {
       const inserted = await likeCustomerReview(reviewId, visitorId);
+      saveReviewLikedId(visitorId, reviewId);
       if (!inserted) {
         setReviewLikeCounts((current) => ({ ...current, [reviewId]: Math.max(0, (current[reviewId] ?? 1) - 1) }));
       }

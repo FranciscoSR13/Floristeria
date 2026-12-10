@@ -102,7 +102,7 @@ function Trabajos() {
                     zIndex: 5 - Math.abs(offset),
                   } as React.CSSProperties}
                 >
-                  <img src={imagePath(photo.file)} alt={photo.description} loading={index < 5 ? "eager" : "lazy"} />
+                  <img src={imagePath(photo.file)} alt={photo.description} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
                 </button>
               );
             })}
@@ -123,7 +123,7 @@ function Trabajos() {
             <p>Conoce un poco más de nuestro trabajo y de los detalles que hacen especial cada arreglo.</p>
           </div>
           <div className="work-video-frame">
-          <video ref={videoRef} className="work-video" loop playsInline preload="auto" aria-label="Video con sonido de nuestros arreglos florales" poster={imagePath(photos[0].file)}>
+          <video ref={videoRef} className="work-video" loop playsInline preload="metadata" aria-label="Video con sonido de nuestros arreglos florales" poster={imagePath(photos[0].file)}>
               <source src="/images/Trabajos/WhatsApp%20Video%202026-09-25%20at%207.50.03%20PM.mp4" type="video/mp4" />
               Tu navegador no puede reproducir este video.
             </video>

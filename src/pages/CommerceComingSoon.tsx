@@ -1,5 +1,6 @@
 import { ArrowRight, Check, ClipboardList, CreditCard, PackageCheck, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import ContactMessageLink from "../components/ContactMessageLink";
 
 const commerceModules = [
   { path: "/tienda", label: "Catálogo", description: "Colecciones, categorías, disponibilidad y búsqueda de arreglos.", icon: ShoppingBag },
@@ -30,7 +31,7 @@ function CommerceComingSoon() {
           <p className="section-label">{activeModule.label.toUpperCase()}</p>
           <h1>Próximamente:<br /><em>catálogo y venta en línea</em></h1>
           <p className="commerce-soon-description">Estamos preparando una experiencia sencilla y segura para que elijas tus flores, personalices tu pedido y coordines la entrega.</p>
-          <Link className="commerce-whatsapp-link" to="/contacto">Mientras tanto, contáctanos <ArrowRight size={17} /></Link>
+          <ContactMessageLink className="commerce-whatsapp-link">Mientras tanto, contáctanos <ArrowRight size={17} /></ContactMessageLink>
         </div>
       </section>
 

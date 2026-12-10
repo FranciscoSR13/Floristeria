@@ -4,29 +4,47 @@ create table if not exists public.customer_reviews (
   name text not null check (char_length(name) between 2 and 60),
   rating smallint not null check (rating between 1 and 5),
   comment text not null check (char_length(comment) between 8 and 1200),
-  image_url text not null,
+  image_url text,
+  image_path text,
   florist_reply text check (florist_reply is null or char_length(florist_reply) <= 1200),
   created_at timestamptz not null default now()
 );
 
+alter table public.customer_reviews alter column image_url drop not null;
+alter table public.customer_reviews add column if not exists image_path text;
+
 alter table public.customer_reviews enable row level security;
-grant select, insert on public.customer_reviews to anon, authenticated;
+revoke all on table public.customer_reviews from public, anon, authenticated;
+grant select on public.customer_reviews to anon, authenticated;
+grant insert (name, rating, comment, image_path) on public.customer_reviews to anon, authenticated;
 grant update (florist_reply) on public.customer_reviews to authenticated;
+revoke all on sequence public.customer_reviews_id_seq from public, anon, authenticated;
 grant usage, select on sequence public.customer_reviews_id_seq to anon, authenticated;
 
+drop policy if exists "Public can read customer reviews" on public.customer_reviews;
 create policy "Public can read customer reviews"
   on public.customer_reviews for select to anon, authenticated
   using (true);
 
+drop policy if exists "Visitors can submit customer reviews" on public.customer_reviews;
 create policy "Visitors can submit customer reviews"
   on public.customer_reviews for insert to anon, authenticated
   with check (
     char_length(name) between 2 and 60
     and rating between 1 and 5
     and char_length(comment) between 8 and 1200
-    and image_url like '%/storage/v1/object/public/ramilletes-clientes/%'
+    and florist_reply is null
+    and image_url is null
+    and image_path ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$'
+    and exists (
+      select 1
+      from storage.objects as uploaded_photo
+      where uploaded_photo.bucket_id = 'ramilletes-clientes'
+        and uploaded_photo.name = image_path
+    )
   );
 
+drop policy if exists "Florist can reply to reviews" on public.customer_reviews;
 create policy "Florist can reply to reviews"
   on public.customer_reviews for update to authenticated
   using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'floristeria')
@@ -39,10 +57,12 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists "Public can view customer bouquet photos" on storage.objects;
 create policy "Public can view customer bouquet photos"
   on storage.objects for select to anon, authenticated
   using (bucket_id = 'ramilletes-clientes');
 
+drop policy if exists "Visitors can upload customer bouquet photos" on storage.objects;
 create policy "Visitors can upload customer bouquet photos"
   on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'ramilletes-clientes');
