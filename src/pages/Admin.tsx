@@ -1,15 +1,44 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Flower2, Pencil, RefreshCw, Star, Trash2, X } from "lucide-react";
+import { CircleCheck, Flower2, MessageCircle, Monitor, Pencil, RefreshCw, Smartphone, Star, Trash2, UsersRound, X } from "lucide-react";
 import {
   deleteCustomerReview,
   getCustomerReviews,
+  getSiteVisitorCounts,
   replyToCustomerReview,
   signInFlorist,
   type CustomerReview,
+  type SiteVisitorCount,
 } from "../services/supabase";
 
 type ReviewFilter = "all" | "pending" | "answered";
+
+function getMexicoCityDate() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Mexico_City",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function getRecentDateKeys(count: number) {
+  const [year, month, day] = getMexicoCityDate().split("-").map(Number);
+  const today = new Date(Date.UTC(year, month - 1, day, 12));
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(today);
+    date.setUTCDate(date.getUTCDate() - index);
+    return date.toISOString().slice(0, 10);
+  });
+}
+
+function formatVisitorDate(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" })
+    .format(new Date(Date.UTC(year, month - 1, day, 12)));
+}
 
 export default function Admin() {
   const [email, setEmail] = useState("");
@@ -19,10 +48,24 @@ export default function Admin() {
   const [replies, setReplies] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(false);
   const [loadingReviews, setLoadingReviews] = useState(false);
+  const [visitorCounts, setVisitorCounts] = useState<SiteVisitorCount[]>([]);
+  const [loadingVisitors, setLoadingVisitors] = useState(false);
+  const [visitorError, setVisitorError] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("all");
   const [editingReviewId, setEditingReviewId] = useState<number | null>(null);
+  const today = getMexicoCityDate();
+  const recentDateKeys = getRecentDateKeys(7);
+  const chronologicalDateKeys = [...recentDateKeys].reverse();
+  const visitorsForDate = (date: string) => visitorCounts.filter((entry) => entry.visit_date === date);
+  const countForDevice = (date: string, device: SiteVisitorCount["device_type"]) =>
+    visitorsForDate(date).find((entry) => entry.device_type === device)?.visitor_count ?? 0;
+  const totalVisitorsForDate = (date: string) => countForDevice(date, "mobile") + countForDevice(date, "desktop");
+  const maxVisitorsInRecentDays = Math.max(1, ...chronologicalDateKeys.map(totalVisitorsForDate));
+  const todayMobileVisitors = countForDevice(today, "mobile");
+  const todayDesktopVisitors = countForDevice(today, "desktop");
+  const todayVisitors = todayMobileVisitors + todayDesktopVisitors;
 
   const pendingCount = reviews.filter((review) => !review.florist_reply).length;
   const answeredCount = reviews.length - pendingCount;
@@ -41,6 +84,19 @@ export default function Admin() {
       setError(err instanceof Error ? err.message : "No se pudieron cargar las experiencias.");
     } finally {
       setLoadingReviews(false);
+    }
+  }
+
+  async function loadVisitorCounts() {
+    if (!token) return;
+    setLoadingVisitors(true);
+    setVisitorError("");
+    try {
+      setVisitorCounts(await getSiteVisitorCounts(token));
+    } catch (err) {
+      setVisitorError(err instanceof Error ? err.message : "No se pudo cargar el conteo de visitantes.");
+    } finally {
+      setLoadingVisitors(false);
     }
   }
 
@@ -135,7 +191,10 @@ export default function Admin() {
   }
 
   useEffect(() => {
-    if (token) void loadReviews();
+    if (token) {
+      void loadReviews();
+      void loadVisitorCounts();
+    }
   }, [token]);
 
   if (!token) {
@@ -164,27 +223,113 @@ export default function Admin() {
 
   return (
     <main className="admin-page">
-      <section className="admin-header">
+      <section className="admin-welcome admin-header">
         <div>
           <span className="admin-eyebrow">ISABELLA FLORISTERIA · PANEL DE CONTROL</span>
-          <h1>Experiencias de clientes</h1>
+          <h1>Tu comunidad,<br /><em>en una mirada.</em></h1>
           <p>Lee cada historia y mant&#233;n la conversaci&#243;n con quienes nos eligen.</p>
         </div>
         <div className="admin-header-actions">
-          <button type="button" className="admin-refresh" onClick={() => void loadReviews()} disabled={loadingReviews} aria-label="Actualizar experiencias">
-            <RefreshCw size={15} className={loadingReviews ? "admin-refresh-spinning" : ""} /> Actualizar
+          <button type="button" className="admin-refresh" onClick={() => { void loadReviews(); void loadVisitorCounts(); }} disabled={loadingReviews || loadingVisitors} aria-label="Actualizar panel">
+            <RefreshCw size={15} className={loadingReviews || loadingVisitors ? "admin-refresh-spinning" : ""} /> Actualizar
           </button>
           <span className="admin-session"><i /> Sesi&#243;n activa</span>
           <button type="button" className="admin-logout" onClick={handleLogout}>Cerrar sesi&#243;n</button>
         </div>
       </section>
 
-      <section className="admin-summary" aria-label="Resumen de experiencias">
+      <section className="admin-summary-grid" aria-label="Resumen de experiencias">
+      <section className="admin-summary" aria-label="Total de experiencias">
         <span className="admin-summary-icon"><Flower2 size={20} /></span>
         <div><strong>{reviews.length}</strong><span>{reviews.length === 1 ? "experiencia recibida" : "experiencias recibidas"}</span></div>
         <span className="admin-summary-note">{pendingCount} pendientes · {answeredCount} respondidas</span>
       </section>
+        <article className="admin-stat-card admin-stat-pending">
+          <span className="admin-stat-icon"><MessageCircle size={19} /></span>
+          <div><span>Por responder</span><strong>{pendingCount}</strong><small>Esperando tu atención</small></div>
+        </article>
+        <article className="admin-stat-card admin-stat-answered">
+          <span className="admin-stat-icon"><CircleCheck size={19} /></span>
+          <div><span>Respondidas</span><strong>{answeredCount}</strong><small>Conversaciones atendidas</small></div>
+        </article>
+      </section>
 
+      <section className="admin-visitor-panel" aria-labelledby="admin-visitor-title">
+        <div className="admin-visitor-heading">
+          <div>
+            <span className="admin-eyebrow">CONTEO ANÓNIMO</span>
+            <h2 id="admin-visitor-title">Visitantes de la página</h2>
+            <p>Estimación diaria separada por tipo de dispositivo.</p>
+          </div>
+          <span className="admin-visitor-period">Hoy · {formatVisitorDate(today)}</span>
+        </div>
+
+        {visitorError && <p className="admin-error" role="alert">No se pudo cargar el conteo: {visitorError}</p>}
+        <div className="admin-visitor-overview">
+        <div className="admin-visitor-stats" aria-label="Visitantes de hoy">
+          <article>
+            <span className="admin-visitor-stat-icon"><UsersRound size={18} /></span>
+            <div><strong>{loadingVisitors ? "—" : todayVisitors}</strong><span>Visitantes estimados</span></div>
+          </article>
+          <article>
+            <span className="admin-visitor-stat-icon"><Smartphone size={18} /></span>
+            <div><strong>{loadingVisitors ? "—" : todayMobileVisitors}</strong><span>Móvil / tablet</span></div>
+          </article>
+          <article>
+            <span className="admin-visitor-stat-icon"><Monitor size={18} /></span>
+            <div><strong>{loadingVisitors ? "—" : todayDesktopVisitors}</strong><span>Computadora</span></div>
+          </article>
+        </div>
+
+        <p className="admin-visitor-privacy">Cada navegador se cuenta una vez al día. El registro guarda solo totales diarios y la categoría del dispositivo, sin nombre, correo, IP, modelo ni páginas consultadas.</p>
+        <div className="admin-visitor-chart-heading">
+          <h3 className="admin-visitor-history-title">Ritmo de visitas</h3>
+          <div className="admin-visitor-legend"><span className="is-mobile">Móvil / tablet</span><span className="is-desktop">Computadora</span></div>
+        </div>
+        <div className="admin-visitor-chart" role="img" aria-label="Comparación de visitantes diarios desde móvil y computadora durante los últimos siete días">
+          {chronologicalDateKeys.map((date) => {
+            const mobile = countForDevice(date, "mobile");
+            const desktop = countForDevice(date, "desktop");
+            const total = mobile + desktop;
+            const barHeight = total === 0 ? 4 : Math.max(8, total / maxVisitorsInRecentDays * 100);
+            return (
+              <div className="admin-visitor-chart-day" key={date}>
+                <strong>{total}</strong>
+                <div className="admin-visitor-chart-track">
+                  <div className="admin-visitor-chart-bar" style={{ height: `${barHeight}%` }}>
+                    <span className="is-mobile" style={{ height: `${total ? mobile / total * 100 : 0}%` }} />
+                    <span className="is-desktop" style={{ height: `${total ? desktop / total * 100 : 0}%` }} />
+                  </div>
+                </div>
+                <span className="admin-visitor-chart-date">{formatVisitorDate(date).replace(".", "")}</span>
+              </div>
+            );
+          })}
+        </div>
+        </div>
+        <h3 className="admin-visitor-history-title">Conteo diario</h3>
+        <div className="admin-visitor-table-wrap">
+          <table className="admin-visitor-table">
+            <thead><tr><th scope="col">Día</th><th scope="col">Móvil / tablet</th><th scope="col">Computadora</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              {recentDateKeys.map((date) => {
+                const mobile = countForDevice(date, "mobile");
+                const desktop = countForDevice(date, "desktop");
+                return <tr key={date}><th scope="row">{formatVisitorDate(date)}{date === today ? " · Hoy" : ""}</th><td>{mobile}</td><td>{desktop}</td><td><strong>{mobile + desktop}</strong></td></tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div className="admin-review-section-heading">
+        <div>
+          <span className="admin-eyebrow">VOCES DE TU COMUNIDAD</span>
+          <h2>Historias de clientes</h2>
+          <p>Lee cada experiencia y responde con la calidez de Isabella.</p>
+        </div>
+        <span className="admin-review-count"><Star size={14} fill="currentColor" /> {reviews.length} {reviews.length === 1 ? "historia" : "historias"}</span>
+      </div>
       <nav className="admin-review-filters" aria-label="Filtrar experiencias">
         <button type="button" className={reviewFilter === "all" ? "is-active" : ""} aria-pressed={reviewFilter === "all"} onClick={() => setReviewFilter("all")}>Todas <span>{reviews.length}</span></button>
         <button type="button" className={reviewFilter === "pending" ? "is-active" : ""} aria-pressed={reviewFilter === "pending"} onClick={() => setReviewFilter("pending")}>Pendientes <span>{pendingCount}</span></button>

@@ -17,6 +17,14 @@ export type CustomerReviewLike = {
   review_id: number;
 };
 
+export type SiteVisitorDevice = "mobile" | "desktop";
+
+export type SiteVisitorCount = {
+  visit_date: string;
+  device_type: SiteVisitorDevice;
+  visitor_count: number;
+};
+
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 
@@ -90,6 +98,28 @@ export async function getCustomerReviewLikes(reviewIds: number[]): Promise<Custo
   });
   if (!response.ok) throw new Error(await readError(response));
   return response.json() as Promise<CustomerReviewLike[]>;
+}
+
+export async function recordSiteVisitor(deviceType: SiteVisitorDevice): Promise<void> {
+  const { url } = requireConfig();
+  const response = await fetch(`${url}/rest/v1/rpc/record_site_visitor`, {
+    method: "POST",
+    headers: { ...publicHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ p_device_type: deviceType }),
+  });
+  if (!response.ok) throw new Error(await readError(response));
+}
+
+export async function getSiteVisitorCounts(token: string): Promise<SiteVisitorCount[]> {
+  const { url } = requireConfig();
+  const response = await fetch(`${url}/rest/v1/rpc/get_site_visitor_counts`, {
+    method: "POST",
+    headers: { ...publicHeaders(token), "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  const rows = await response.json() as Array<Omit<SiteVisitorCount, "visitor_count"> & { visitor_count: number | string }>;
+  return rows.map((row) => ({ ...row, visitor_count: Number(row.visitor_count) }));
 }
 
 export async function likeCustomerReview(reviewId: number, visitorId: string): Promise<boolean> {

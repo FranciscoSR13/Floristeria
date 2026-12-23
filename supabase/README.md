@@ -92,6 +92,12 @@ where email = 'correo-de-la-floristeria@example.com';
 
 Para permitir Google más adelante, configura el proveedor en **Authentication → Sign In / Providers → Google** y registra los orígenes y URL de redirección que indique Supabase.
 
+## 6. Conteo anónimo de visitantes
+
+Para ver en `/admin` un conteo diario estimado, separado entre móvil/tablet y computadora, ejecuta `supabase/visitas.sql` una vez desde **SQL Editor** en el mismo proyecto de Supabase. El panel requiere una sesión con el rol `floristeria`, igual que las acciones de administración.
+
+Cada navegador suma como máximo una visita al día. La tabla solo conserva el total del día y una categoría general del dispositivo; no guarda nombres, correos, direcciones IP, modelos ni páginas consultadas. Es una estimación: una persona que use varios dispositivos puede aparecer más de una vez, y varias personas que compartan un navegador pueden contarse como una.
+
 ## Referencias oficiales
 
 - [Claves de API de Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
