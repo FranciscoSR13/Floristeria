@@ -1,0 +1,427 @@
+/* Acabado propio de la portada: conserva el invierno, las fotos y los tonos de Isabella. */
+.home-screen-one .image-hero .quote-card {
+  right: clamp(22px, 5vw, 72px);
+  bottom: clamp(18px, 3vw, 34px);
+  width: min(350px, 31vw);
+  padding: 21px;
+  gap: 15px;
+  border: 1px solid rgba(224, 179, 143, .84);
+  border-radius: 22px;
+  background: rgba(255, 250, 244, .95);
+  box-shadow: 0 18px 42px rgba(67, 40, 38, .21);
+  backdrop-filter: blur(15px);
+}
+
+.home-screen-one .quote-kicker {
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.home-screen-one .quote-copy>strong {
+  color: #563742;
+  font-size: 23px;
+  line-height: 1.13;
+}
+
+.home-screen-one .quote-copy p {
+  color: #746568;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.home-screen-one .whatsapp-quote {
+  min-height: 46px;
+  border: 1px solid rgba(247, 224, 170, .9);
+  border-radius: 999px;
+  box-shadow: 0 7px 16px rgba(33, 106, 73, .17);
+  font-size: 11px;
+}
+
+.home-holiday-badge {
+  padding: 9px 13px;
+  border-color: rgba(190, 153, 90, .72);
+  box-shadow: 0 8px 20px rgba(58, 47, 31, .16);
+  font-size: 9px;
+}
+
+.home-floral-section {
+  padding-top: clamp(18px, 2.5vh, 28px);
+  padding-bottom: clamp(24px, 3vh, 36px);
+  border-block-color: rgba(186, 142, 75, .72);
+}
+
+.home-floral-section .category-row {
+  gap: clamp(11px, 1.5vw, 19px);
+}
+
+.home-floral-section .category-tile {
+  border-color: rgba(174, 128, 64, .42);
+  border-radius: 16px;
+  background: linear-gradient(155deg, #fffefb, #fff7e9);
+  box-shadow: 0 8px 19px rgba(81, 65, 39, .09);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.home-floral-section .category-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(174, 128, 64, .75);
+  box-shadow: 0 14px 25px rgba(81, 65, 39, .16);
+}
+
+.home-floral-section .category-image {
+  height: clamp(100px, 10vw, 142px);
+  border-radius: 15px 15px 0 0;
+}
+
+.home-floral-section .category-name {
+  padding: 10px 8px 12px;
+  font-size: 14px;
+}
+
+.home-floral-all-link {
+  min-height: 44px;
+  margin-top: 18px;
+  padding-inline: 22px;
+  box-shadow: 0 8px 18px rgba(95, 34, 49, .2), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+.home-screen-season {
+  border-block: 1px solid rgba(232, 201, 142, .38);
+}
+
+.home-screen-season .seasonal-section {
+  padding-top: clamp(55px, 8vh, 82px);
+  padding-bottom: clamp(46px, 7vh, 70px);
+}
+
+.home-screen-season .seasonal-heading {
+  margin-bottom: clamp(22px, 4vh, 36px);
+}
+
+.home-screen-season .seasonal-heading h2 {
+  margin-top: 15px;
+  font-size: clamp(36px, 4.6vw, 54px);
+  letter-spacing: -.03em;
+}
+
+.home-screen-season .seasonal-heading p {
+  max-width: 610px;
+  color: #f0dfd4;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.home-screen-season .seasonal-card-poinsettia {
+  min-height: clamp(325px, 43vh, 445px);
+  border: 1px solid rgba(232, 201, 142, .55);
+  border-radius: 22px;
+  box-shadow: 0 22px 52px rgba(26, 14, 20, .3);
+}
+
+.home-screen-season .seasonal-card-poinsettia>img {
+  transition: transform .7s cubic-bezier(.2, .72, .25, 1);
+}
+
+.home-screen-season .seasonal-card-poinsettia:hover>img {
+  transform: scale(1.025);
+}
+
+.home-screen-season .seasonal-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 9px;
+}
+
+.home-screen-season .seasonal-card-copy h3 {
+  margin-block: 8px 6px;
+  font-size: clamp(34px, 4.4vw, 48px);
+}
+
+.home-screen-season .seasonal-card-copy p {
+  max-width: 380px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.home-screen-season .seasonal-cta {
+  min-height: 46px;
+  padding-inline: 21px;
+  background: linear-gradient(130deg, #d4aa6c, #b98458);
+  color: #402b2d;
+  box-shadow: 0 8px 22px rgba(13, 17, 13, .22);
+}
+
+.home-screen-season .seasonal-cta:hover {
+  background: #edcf98;
+  color: #402b2d;
+}
+
+.home-screen-two .home-facebook-section {
+  padding-block: clamp(38px, 7vh, 70px);
+  background:
+    radial-gradient(circle at 12% 28%, rgba(179, 120, 84, .1) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 72%, rgba(166, 83, 105, .1) 0 2px, transparent 3px),
+    linear-gradient(145deg, #f8e9dd, #fff6ed);
+}
+
+.home-screen-two .home-facebook-card {
+  grid-template-columns: auto minmax(0, 1fr) minmax(150px, 195px) auto;
+  gap: clamp(16px, 2.5vw, 30px);
+  min-height: 220px;
+  padding: clamp(24px, 3vw, 38px);
+  border-color: rgba(173, 127, 100, .27);
+  border-radius: 23px;
+  background: linear-gradient(135deg, rgba(255, 253, 249, .98), rgba(255, 247, 236, .98));
+  box-shadow: 0 18px 42px rgba(110, 67, 44, .12);
+}
+
+.home-screen-two .home-facebook-icon {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #dbe5f6;
+  box-shadow: 0 5px 14px rgba(24, 119, 242, .1);
+}
+
+.home-screen-two .home-facebook-card h2 {
+  margin-block: 8px;
+  font-size: clamp(23px, 2.4vw, 29px);
+}
+
+.home-screen-two .home-facebook-card p {
+  max-width: 430px;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.home-facebook-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 7px;
+}
+
+.home-facebook-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: block;
+  border: 2px solid #fffdf9;
+  border-radius: 11px;
+  object-fit: cover;
+  box-shadow: 0 5px 12px rgba(68, 45, 43, .12);
+}
+
+.home-facebook-gallery img:nth-child(2) {
+  transform: translateY(-7px);
+}
+
+.home-screen-two .home-facebook-link {
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  box-shadow: 0 7px 16px rgba(24, 119, 242, .2);
+}
+
+.home-screen-three .promise-band {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(125deg, #693a48, #8e4d4b 58%, #75413e);
+}
+
+.home-screen-three .promise-band::before {
+  position: absolute;
+  z-index: -1;
+  top: -130px;
+  right: -95px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(248, 221, 188, .15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 27px rgba(255, 255, 255, .035), 0 0 0 56px rgba(255, 255, 255, .025);
+  content: "";
+  pointer-events: none;
+}
+
+.home-screen-three .promise-title h2 {
+  color: #fff9f2;
+  font-size: clamp(38px, 4vw, 48px);
+}
+
+.home-screen-three .promise-items article {
+  padding: 12px 14px;
+  border: 1px solid rgba(241, 208, 188, .17);
+  border-radius: 15px;
+  background: rgba(255, 245, 235, .055);
+}
+
+.home-screen-three .promise-items article>span {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(231, 191, 159, .48);
+  border-radius: 14px;
+  background: rgba(255, 235, 215, .07);
+  color: #f2c99c;
+}
+
+.home-screen-three .newsletter-band {
+  padding-block: clamp(25px, 4vh, 40px);
+  background: linear-gradient(145deg, #fff5e9, #f5e2d5);
+}
+
+.home-screen-three .newsletter-inner {
+  padding: clamp(19px, 3vw, 29px);
+  border: 1px solid rgba(174, 129, 98, .18);
+  border-radius: 20px;
+  background: rgba(255, 253, 249, .64);
+  box-shadow: 0 9px 25px rgba(102, 65, 48, .055);
+}
+
+.home-screen-three .newsletter-inner h2 {
+  color: #603d43;
+}
+
+.home-screen-four .occasion-section {
+  gap: clamp(32px, 6vw, 82px);
+}
+
+.home-screen-four .occasion-image {
+  border: 1px solid rgba(163, 113, 78, .2);
+  border-radius: 22px;
+  box-shadow: 0 20px 42px rgba(105, 63, 43, .16);
+}
+
+.home-screen-four .occasion-image img {
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.home-screen-four .occasion-image:hover img {
+  transform: scale(1.025);
+}
+
+.home-screen-four .occasion-copy h2 {
+  font-size: clamp(40px, 4.5vw, 54px);
+  line-height: 1.06;
+}
+
+.home-screen-four .store-button {
+  min-height: 48px;
+  padding-inline: 22px;
+  background: linear-gradient(135deg, #a45145, #bd6a59);
+}
+
+@media (max-width: 900px) {
+  .home-screen-two .home-facebook-card {
+    grid-template-columns: auto minmax(0, 1fr) minmax(125px, 155px);
+  }
+
+  .home-screen-two .home-facebook-link {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-holiday-badge {
+    display: none;
+  }
+
+  .snowfall-layer {
+    opacity: .58;
+  }
+
+  .home-screen-one .image-hero .quote-card {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 32px);
+    max-width: 440px;
+    margin: 11px auto 0;
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .home-screen-one .quote-copy>strong {
+    font-size: 20px;
+  }
+
+  .home-screen-one .whatsapp-quote {
+    min-height: 44px;
+  }
+
+  .home-screen-one .quote-kicker {
+    color: #96535d;
+  }
+
+  .home-floral-section .category-tile:hover {
+    transform: none;
+  }
+
+  .home-screen-season .seasonal-section {
+    padding-block: 42px;
+  }
+
+  .home-screen-season .seasonal-heading h2 {
+    max-width: 340px;
+    margin-inline: auto;
+    font-size: 34px;
+  }
+
+  .home-screen-season .seasonal-card-poinsettia {
+    min-height: 315px;
+  }
+
+  .home-screen-two .home-facebook-section {
+    padding-block: 28px;
+  }
+
+  .home-screen-two .home-facebook-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 13px;
+    padding: 21px 18px;
+    border-radius: 19px;
+  }
+
+  .home-screen-two .home-facebook-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .home-screen-two .home-facebook-card h2 {
+    font-size: 22px;
+  }
+
+  .home-screen-two .home-facebook-gallery {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 310px;
+    gap: 9px;
+    margin: 5px auto 0;
+  }
+
+  .home-screen-two .home-facebook-gallery img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .home-screen-two .home-facebook-link {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .home-screen-three .promise-items article {
+    padding: 10px 11px;
+  }
+
+  .home-screen-three .newsletter-inner {
+    padding: 18px 15px;
+  }
+
+  .home-screen-four .occasion-image:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-floral-section .category-tile,
+  .home-screen-season .seasonal-card-poinsettia>img,
+  .home-screen-four .occasion-image img {
+    transition: none;
+  }
+}

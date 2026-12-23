@@ -1,0 +1,652 @@
+/* Acabado compartido para que cada sección mantenga la identidad de Isabella. */
+:root {
+  --site-ink: #49383d;
+  --site-plum: #713e4b;
+  --site-rose: #a95e6b;
+  --site-gold: #b88b54;
+  --site-paper: #fbf7f2;
+  --site-surface: #fffdf9;
+  --site-line: #eaded6;
+  --site-shadow: 0 16px 42px rgba(77, 49, 47, .08);
+}
+
+body {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+
+::selection {
+  background: #efd2d0;
+  color: #512f3b;
+}
+
+.navbar {
+  border-bottom-color: rgba(132, 87, 76, .16);
+  background: rgba(255, 251, 246, .95);
+  box-shadow: 0 6px 22px rgba(73, 48, 43, .07);
+  backdrop-filter: blur(16px);
+}
+
+.navbar-container {
+  max-width: 1320px;
+}
+
+.nav-links {
+  gap: clamp(16px, 2.2vw, 31px);
+}
+
+.nav-link {
+  font-weight: 600;
+}
+
+.navbar-actions .social-link,
+.navbar-actions .cart-button {
+  border-color: rgba(139, 96, 84, .1);
+  background: rgba(255, 255, 255, .5);
+}
+
+.section-label,
+.about-kicker-dark,
+.contact-kicker,
+.contact-form-overline,
+.commerce-soon-pill,
+.admin-eyebrow {
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.page-header {
+  border-bottom-color: rgba(181, 137, 100, .2);
+}
+
+.page-header h1,
+.about-story-hero h1,
+.contact-hero h1,
+.commerce-soon-hero h1 {
+  text-wrap: balance;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid rgba(169, 94, 107, .52);
+  outline-offset: 3px;
+}
+
+/* Contacto: superficies suaves con los datos y el formulario en primer plano. */
+.contact-page .contact-content-section {
+  background: linear-gradient(180deg, #fbf6f1, #f7eee8);
+}
+
+.contact-page .contact-details-column,
+.contact-page .contact-form-card {
+  border: 1px solid #ead9d1;
+  border-top: 3px solid #b66b75;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #fffdf9, #fbf3ed);
+  box-shadow: var(--site-shadow);
+}
+
+.contact-page .contact-details-column {
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.contact-page .contact-form-card {
+  padding: clamp(23px, 3.5vw, 38px);
+}
+
+.contact-page .contact-details-column > h2,
+.contact-page .contact-form-card > h2 {
+  color: #5f3d45;
+}
+
+.contact-page .contact-detail-card {
+  border-color: #ecded6;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 5px 15px rgba(87, 54, 62, .04);
+}
+
+.contact-page .contact-detail-card[href]:hover,
+.contact-page .contact-detail-card[href]:focus-visible {
+  border-color: #d6a0a4;
+  background: #fff9f5;
+  box-shadow: 0 9px 22px rgba(113, 62, 75, .1);
+}
+
+.contact-page .contact-detail-icon {
+  background: #f7e9e5;
+  color: #a45c68;
+}
+
+.contact-page .contact-form-card::before {
+  background: radial-gradient(circle, rgba(191, 139, 91, .16), transparent 72%);
+}
+
+.contact-page .contact-form input,
+.contact-page .contact-form select,
+.contact-page .contact-form textarea {
+  border-color: #e4d3ca;
+  border-radius: 11px;
+  background: #fffefa;
+}
+
+.contact-page .contact-form input:hover,
+.contact-page .contact-form select:hover,
+.contact-page .contact-form textarea:hover {
+  border-color: #c99391;
+  background: #fffdf9;
+}
+
+.contact-page .contact-form input:focus,
+.contact-page .contact-form select:focus,
+.contact-page .contact-form textarea:focus {
+  border-color: #aa6470;
+  outline: 3px solid rgba(170, 100, 112, .14);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(170, 100, 112, .08);
+}
+
+.contact-page .contact-form-footnote {
+  color: #897b78;
+  line-height: 1.6;
+}
+
+.contact-page .contact-bottom-cta {
+  background: linear-gradient(115deg, #633846, #824b52);
+}
+
+/* Nosotros y trabajos: marcos fotográficos y controles más cuidados. */
+.about-story-hero-shade {
+  background: linear-gradient(90deg, rgba(38, 27, 29, .8), rgba(46, 31, 31, .42) 55%, rgba(46, 31, 31, .1)),
+    linear-gradient(0deg, rgba(38, 27, 29, .28), transparent 52%);
+}
+
+.about-kicker-dark {
+  color: #a45c68;
+}
+
+.about-origin-photo,
+.about-moments-photo,
+.about-reel-photo {
+  border-radius: 18px;
+}
+
+.about-origin-photo {
+  box-shadow: 0 22px 52px rgba(57, 43, 34, .18);
+}
+
+.about-photo-inset {
+  overflow: hidden;
+  border: 1px solid rgba(121, 82, 65, .12);
+  border-radius: 13px;
+}
+
+.about-photo-inset img {
+  border-radius: 7px;
+}
+
+.about-moments-photo figcaption {
+  border: 1px solid rgba(131, 89, 71, .12);
+  border-radius: 12px;
+}
+
+.about-photo-reel-section {
+  background: linear-gradient(180deg, #f8eee7, #f4e6dc);
+}
+
+.about-reel-photo {
+  overflow: hidden;
+  border: 1px solid rgba(155, 111, 90, .18);
+  box-shadow: 0 9px 24px rgba(76, 54, 48, .09);
+}
+
+.work-gallery-screen {
+  background: linear-gradient(180deg, #fffdf9, #f8f1e9);
+}
+
+.work-gallery-screen .page-header {
+  background: transparent;
+}
+
+.work-gallery-screen .reel-photo {
+  overflow: hidden;
+  border: 1px solid rgba(150, 104, 84, .18);
+  border-radius: 18px;
+  background: #f3e7de;
+}
+
+.work-gallery-screen .reel-photo.is-selected {
+  box-shadow: 0 18px 40px rgba(66, 42, 41, .25);
+}
+
+.selected-photo-caption {
+  border-top: 1px solid rgba(155, 111, 90, .15);
+}
+
+.works-page .work-video-section {
+  background: linear-gradient(145deg, #fbf5ee, #f4e8de);
+}
+
+.works-page .work-video-frame {
+  overflow: hidden;
+  border: 1px solid rgba(132, 87, 76, .16);
+  border-radius: 19px;
+  background: #eadbd2;
+  box-shadow: 0 17px 40px rgba(68, 43, 43, .12);
+}
+
+.works-page .work-video {
+  box-shadow: none;
+}
+
+.reel-controls button {
+  border-color: #e6d8d0;
+  background: rgba(255, 253, 249, .95);
+  box-shadow: 0 5px 15px rgba(50, 32, 34, .12);
+}
+
+/* Experiencias y tienda: tarjetas con estados y acciones consistentes. */
+.experiences-header {
+  background-color: #f0e2d7;
+}
+
+.experiences-header-cta {
+  border-radius: 999px;
+  background: linear-gradient(135deg, #713e4b, #96545e);
+}
+
+.published-reviews-section {
+  background: linear-gradient(180deg, #fcf8f2, #f7eee5);
+}
+
+.published-reviews-section .instagram-review-card {
+  border-color: #e9d9ce;
+  border-radius: 20px;
+}
+
+.published-reviews-section .instagram-post-header {
+  background: #fffaf4;
+}
+
+.share-experience-section {
+  background: radial-gradient(ellipse at 10% 10%, rgba(202, 152, 116, .2), transparent 38%),
+    linear-gradient(180deg, #eee0d4, #e6d0c1);
+}
+
+.share-experience-inner {
+  border-color: rgba(174, 119, 88, .32);
+  border-radius: 27px;
+  background: linear-gradient(132deg, #f7e8dc, #efddcf 56%, #f4e4d7);
+}
+
+.review-form {
+  border-color: #e6d5ca;
+  border-radius: 22px;
+  background: #fffdf9;
+  box-shadow: 0 16px 38px rgba(103, 63, 49, .12);
+}
+
+.review-submit {
+  border-radius: 999px;
+  background: linear-gradient(135deg, #713e4b, #985560);
+}
+
+.commerce-soon-page {
+  background: #fbf6f0;
+}
+
+.commerce-soon-hero {
+  background: radial-gradient(ellipse at 82% 20%, rgba(210, 166, 119, .2), transparent 34%),
+    linear-gradient(135deg, #4f303b, #713e4b 58%, #895252);
+}
+
+.commerce-module-card {
+  min-height: 210px;
+  border-color: #eadbd2;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffefa, #fbf5ee);
+}
+
+.commerce-module-card.current {
+  border-color: #c99291;
+  background: linear-gradient(145deg, #fff9f4, #f7e8e2);
+}
+
+.commerce-module-icon {
+  border-radius: 13px;
+  background: #f7e9e5;
+  color: #a45c68;
+}
+
+.commerce-safe-note {
+  border-radius: 14px;
+  background: #fffdf9;
+}
+
+/* Administración: tablero más distintivo, con información legible y ordenada. */
+.admin-page {
+  width: min(100% - 48px, 1240px);
+  padding-bottom: clamp(55px, 7vw, 90px);
+}
+
+.admin-welcome {
+  min-height: 265px;
+  border-color: rgba(226, 192, 160, .34);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 88% 12%, rgba(211, 169, 115, .24), transparent 35%),
+    linear-gradient(118deg, #49313d 0%, #693d4a 57%, #89515a 100%);
+  box-shadow: 0 22px 55px rgba(72, 43, 52, .18);
+}
+
+.admin-welcome::before {
+  border-color: rgba(255, 229, 192, .18);
+  box-shadow: 0 0 0 26px rgba(255, 255, 255, .035), 0 0 0 58px rgba(255, 255, 255, .025);
+}
+
+.admin-welcome::after {
+  background: radial-gradient(circle, rgba(234, 196, 143, .2), rgba(234, 196, 143, .04) 58%, transparent 70%);
+}
+
+.admin-welcome .admin-eyebrow {
+  color: #f0c99c;
+}
+
+.admin-welcome h1,
+.admin-welcome h1 em {
+  color: #fff8ef;
+}
+
+.admin-welcome h1 em {
+  text-shadow: 0 3px 22px rgba(31, 18, 24, .22);
+}
+
+.admin-welcome p {
+  color: #eddbd8;
+}
+
+.admin-refresh {
+  border-color: rgba(255, 244, 228, .34);
+  background: rgba(255, 250, 242, .12);
+  color: #fff7ee;
+  backdrop-filter: blur(8px);
+}
+
+.admin-refresh:hover:not(:disabled) {
+  border-color: rgba(255, 244, 228, .62);
+  background: rgba(255, 250, 242, .2);
+}
+
+.admin-session {
+  border-color: rgba(221, 235, 213, .32);
+  background: rgba(236, 247, 230, .12);
+  color: #f1f8e9;
+}
+
+.admin-session i {
+  box-shadow: 0 0 0 4px rgba(176, 216, 155, .12);
+}
+
+.admin-logout {
+  border-color: #f1d9b6;
+  background: #f1d9b6;
+  color: #583540;
+}
+
+.admin-logout:hover {
+  border-color: #f8e6ce;
+  background: #f8e6ce;
+  color: #583540;
+}
+
+.admin-summary-grid {
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.admin-summary-grid > .admin-summary,
+.admin-stat-card {
+  min-height: 126px;
+  border-color: #eaded6;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(87, 54, 62, .055);
+}
+
+.admin-summary-grid > .admin-summary {
+  background: linear-gradient(145deg, #fffefa, #f9eee7);
+}
+
+.admin-summary-icon,
+.admin-stat-icon {
+  border: 1px solid rgba(169, 94, 107, .12);
+  border-radius: 14px;
+  background: #f7e9e5;
+  color: #a45c68;
+}
+
+.admin-summary-grid > .admin-summary > div > span {
+  display: block;
+}
+
+.admin-summary-grid > .admin-summary > div::after {
+  content: none;
+}
+
+.admin-summary-grid > .admin-summary .admin-summary-note {
+  display: block;
+  max-width: 132px;
+  margin-left: auto;
+  color: #8b7375;
+  line-height: 1.55;
+  text-align: right;
+}
+
+.admin-stat-pending .admin-stat-icon {
+  border-color: rgba(184, 139, 84, .18);
+  background: #fbf1df;
+  color: #a47b42;
+}
+
+.admin-stat-answered .admin-stat-icon {
+  border-color: rgba(102, 130, 104, .16);
+  background: #edf3e9;
+  color: #648268;
+}
+
+.admin-visitor-panel {
+  border-color: #e8dbd3;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffefa, #faf4ee);
+  box-shadow: 0 14px 36px rgba(87, 54, 62, .065);
+}
+
+.admin-visitor-stats article {
+  border-color: #eee4dc;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .88);
+}
+
+.admin-visitor-stats article:first-child .admin-visitor-stat-icon {
+  background: #f7e9e5;
+  color: #a45c68;
+}
+
+.admin-visitor-chart {
+  border-color: #eee3dc;
+  background: linear-gradient(180deg, #fffefa, #faf5ef);
+}
+
+.admin-visitor-chart-bar .is-mobile {
+  background: linear-gradient(180deg, #d68a91, #aa5c6b);
+}
+
+.admin-visitor-chart-bar .is-desktop {
+  background: linear-gradient(180deg, #e5c18e, #bd9259);
+}
+
+.admin-visitor-table-wrap {
+  border-color: #e9ddd5;
+  border-radius: 13px;
+}
+
+.admin-visitor-table thead th {
+  background: #f8f1eb;
+}
+
+.admin-visitor-table tbody tr:hover {
+  background: #fffaf5;
+}
+
+.admin-review-section-heading h2 {
+  color: #563541;
+}
+
+.admin-review-count {
+  border-color: #ead9cd;
+  background: #fffaf4;
+  color: #98744d;
+}
+
+.admin-review-filters {
+  border-color: #e8dbd3;
+}
+
+.admin-review-filters button {
+  border-color: #eee3dc;
+  background: #fffdf9;
+}
+
+.admin-review-filters button.is-active {
+  border-color: #c89294;
+  background: linear-gradient(135deg, #f8e8e5, #fff7ef);
+  color: #713e4b;
+}
+
+.admin-review-card {
+  border-color: #e9ddd5;
+  border-radius: 20px;
+  background: #fffefa;
+}
+
+.admin-review-image {
+  background: linear-gradient(145deg, #f5e8df, #eee0d8);
+}
+
+.admin-existing-reply {
+  border-left-color: #b88b54;
+  background: #fbf3e9;
+}
+
+.admin-login-card {
+  border-color: #e7d7ce;
+  border-radius: 26px;
+  background: rgba(255, 253, 249, .97);
+  box-shadow: 0 30px 78px rgba(87, 54, 62, .17);
+}
+
+.admin-login-mark {
+  background: linear-gradient(145deg, #f8e9e5, #f1ddda);
+  color: #a45c68;
+}
+
+.admin-form input {
+  border-color: #e4d6ce;
+  border-radius: 11px;
+  background: #fffefa;
+}
+
+.admin-form input:focus {
+  border-color: #ad6875;
+  outline: 3px solid rgba(173, 104, 117, .12);
+}
+
+.admin-form button,
+.admin-reply-form button {
+  border-radius: 999px;
+  background: linear-gradient(135deg, #713e4b, #96545e);
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    border-color: rgba(144, 101, 83, .15);
+    background: rgba(255, 251, 246, .98);
+  }
+}
+
+@media (max-width: 760px) {
+  .works-page .work-video-frame {
+    border-radius: 15px;
+  }
+
+  .admin-summary-grid > .admin-summary,
+  .admin-stat-card {
+    min-height: 92px;
+  }
+
+  .admin-summary-grid > .admin-summary .admin-summary-note {
+    max-width: none;
+    flex-basis: 100%;
+    margin-left: 52px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 650px) {
+  .contact-page .contact-details-column,
+  .contact-page .contact-form-card {
+    border-radius: 18px;
+  }
+
+  .contact-page .contact-form-card {
+    padding: 22px 18px;
+  }
+
+  .admin-page {
+    width: min(100% - 30px, 1240px);
+  }
+
+  .admin-welcome {
+    border-radius: 21px;
+  }
+
+  .admin-welcome .admin-header-actions {
+    gap: 8px;
+  }
+
+  .admin-welcome .admin-session {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+
+  .admin-summary-grid > .admin-summary .admin-summary-note {
+    margin-left: 48px;
+  }
+
+  .admin-review-card {
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-controls button,
+  .admin-review-card,
+  .admin-visitor-chart-bar,
+  .admin-refresh,
+  .admin-form button,
+  .admin-reply-form button {
+    transition: none;
+  }
+}

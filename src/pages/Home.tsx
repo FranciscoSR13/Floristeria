@@ -12,6 +12,12 @@ const categories = [
 
 
 const facebookUrl = "https://www.facebook.com/profile.php?id=61594027933855&locale=es_LA";
+const featuredWork = [
+  { file: "WhatsApp Image 2026-09-25 at 7.49.36 PM.jpeg", alt: "Ramo rosa con lirios, rosas y follaje fresco" },
+  { file: "WhatsApp Image 2026-09-25 at 7.49.36 PM (1).jpeg", alt: "Ramo rosa acompañado de un peluche" },
+  { file: "WhatsApp Image 2026-09-25 at 7.49.36 PM (2).jpeg", alt: "Arreglo de rosas rosadas con detalles decorativos" },
+];
+const featuredWorkImage = (file: string) => `/images/Trabajos/${encodeURIComponent(file)}`;
 
 const holidayMessages = [
   "Esta Navidad, regalemos momentos que florecen",
@@ -41,7 +47,8 @@ function HolidayAnnouncementBar() {
 
 function Snowfall() {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const flakeCount = prefersReducedMotion ? 0 : 70;
+  const isCompactScreen = window.matchMedia("(max-width: 650px)").matches;
+  const flakeCount = prefersReducedMotion ? 0 : isCompactScreen ? 12 : 70;
   const [flakes] = useState<CSSProperties[]>(() => Array.from({ length: flakeCount }, () => {
     const duration = 7 + Math.random() * 8;
     const sway = () => `${Math.round((Math.random() - 0.5) * 90)}px`;
@@ -49,7 +56,7 @@ function Snowfall() {
 
     return {
       left: `${2 + Math.random() * 96}%`,
-      fontSize: `${12 + Math.random() * 17}px`,
+      fontSize: `${isCompactScreen ? 9 + Math.random() * 8 : 12 + Math.random() * 17}px`,
       animationDelay: `${Math.random() * 5}s`,
       animationDuration: `${duration}s`,
       "--snow-sway-one": sway(),
@@ -127,8 +134,8 @@ function Home() {
         <div className="delivery-card quote-card">
           <div className="quote-copy">
             <span className="quote-kicker"><MapPin size={15} /> COTIZACIÓN PERSONALIZADA</span>
-            <strong>¿A dónde lo enviamos?</strong>
-            <p>Muéstranos tu idea y comencemos a cotizar.</p>
+            <strong>¿Qué celebramos hoy?</strong>
+            <p>Cuéntanos tu idea y creemos un detalle especial para esa ocasión.</p>
           </div>
           <ContactMessageLink className="whatsapp-quote">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.08 22.35L3.4 28.5l6.3-1.65A12.72 12.72 0 1 0 16.02 3.2Zm0 23.25c-1.9 0-3.76-.5-5.4-1.45l-.39-.23-3.74.98 1-3.64-.25-.4a10.5 10.5 0 1 1 8.78 4.74Zm5.76-7.86c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.22.32-.83 1.04-1.02 1.26-.19.21-.38.24-.7.08-.33-.16-1.38-.51-2.63-1.62-.98-.87-1.64-1.95-1.83-2.28-.19-.32-.02-.49.14-.65.15-.14.33-.38.49-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.33-1.13 1.1-1.13 2.68 0 1.59 1.16 3.12 1.32 3.34.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.1 1.9-.78 2.17-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>
@@ -174,7 +181,10 @@ function Home() {
       <section className="home-facebook-section">
         <div className="home-facebook-card">
           <span className="home-facebook-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6H17V3.5c-.4-.1-1.4-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5V13h2.8v8h3.1Z" /></svg></span>
-          <div><span className="eyebrow pink">SIGAMOS EN CONTACTO</span><h2>También estamos en Facebook</h2><p>Visita nuestra página para ver novedades, flores y momentos de Isabella Floristería.</p></div>
+          <div><span className="eyebrow pink">SIGAMOS EN CONTACTO</span><h2>Flores, historias y novedades</h2><p>Descubre algunos de nuestros arreglos y acompáñanos en Facebook para ver lo nuevo de Isabella Floristería.</p></div>
+          <div className="home-facebook-gallery" aria-label="Algunos arreglos florales recientes">
+            {featuredWork.map((work) => <img key={work.file} src={featuredWorkImage(work.file)} alt={work.alt} loading="lazy" decoding="async" />)}
+          </div>
           <a className="home-facebook-link" href={facebookUrl} target="_blank" rel="noreferrer">Visitar Facebook <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
       </section>
